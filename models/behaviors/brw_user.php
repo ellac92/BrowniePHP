@@ -5,6 +5,8 @@ class BrwUserBehavior extends ModelBehavior {
 	function setup($Model, $config = array()) {
 		$Model->brownieCmsConfig = $this-> _brwConfig($Model);
 		$Model->validate = $this->_validate($Model);
+		$Model->bindModel(array('belongsTo' => array('BrwGroup')));
+		$Model->Behaviors->attach('Acl');
 	}
 
 	function _brwConfig($Model) {
@@ -52,6 +54,7 @@ class BrwUserBehavior extends ModelBehavior {
 		);
 		return Set::merge($defaultValidate, $Model->validate);
 	}
+
 
 	function brwBeforeEdit($data) {
 		$data['BrwUser']['password'] = $data['BrwUser']['repeat_password'] = '';
